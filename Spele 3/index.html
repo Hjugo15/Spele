@@ -62,22 +62,24 @@ function izveleties(vieta) {
   const speletajs = document.getElementById("vards").value;
   gajieni = gajieni + 1;
   const atlikusie = gajienuLimits - gajieni;
+  apmekletas.push(vieta);
   let zina = "";
 
   if (vieta === dargumuVieta) {
-    punkti = 10;
-    zina = "Apsveicu, " + speletajs + "! Tu atradi monētu lādi vietā " + vieta + ".";
+    punkti = atlikusie * 10 + 15;
+    zina = "Apsveicu, " + speletajs + "! Tu atradi monētu lādi vietā " + vieta + " un nosargāji monētas!";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
-    zina = speletajs + ", gājieni beigušies. Monētu lāde nav atrasta.";
+    zina = "Ak vai, " + speletajs + "! Gājieni beigušies, un monētu zaglis aizbēga ar lādi.";
     beigas = true;
   } else {
-    zina = "Tu pārmeklēji vietu " + vieta + ". Atlikuši " + atlikusie + " gājieni.";
+    zina = "Vietā " + vieta + " lādes nav. Tev atlikuši " + atlikusie + " gājieni, lai atrastu monētas!";
   }
 
   document.getElementById("atbilde").textContent = zina;
   document.getElementById("gajieni").textContent = "Gājieni: " + gajieni + " / " + gajienuLimits + " (atlikuši: " + atlikusie + ")";
   document.getElementById("punkti").textContent = "Punkti: " + punkti;
+  document.getElementById("marsruts").textContent = "Pārbaudītās vietas: " + apmekletas.join(" → ");
 }
 </script>
 </body>
